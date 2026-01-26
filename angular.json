@@ -12,10 +12,20 @@
       "root": "",
       "sourceRoot": "src",
       "prefix": "app",
+      "i18n": {
+        "sourceLocale": "en-US",
+        "locales": {
+          "lv": {
+            "translation": "src/locale/messages.lv.xlf"
+          }
+        }
+      },
       "architect": {
         "build": {
           "builder": "@angular/build:application",
           "options": {
+            "localize": true,
+            "i18nMissingTranslation": "error",
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
             "assets": [
@@ -26,6 +36,9 @@
             ],
             "styles": [
               "src/styles.css"
+            ],
+            "polyfills": [
+              "@angular/localize/init"
             ]
           },
           "configurations": {
@@ -48,6 +61,11 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "lv": {
+              "localize": [
+                "lv"
+              ]
             }
           },
           "defaultConfiguration": "production"
@@ -60,6 +78,9 @@
             },
             "development": {
               "buildTarget": "i18n-angular-lokalise:build:development"
+            },
+            "lv": {
+              "buildTarget": "i18n-angular-lokalise:build:development,lv"
             }
           },
           "defaultConfiguration": "development"
