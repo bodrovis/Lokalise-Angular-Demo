@@ -1,0 +1,28 @@
+name: Push to Lokalise  
+on:  
+  workflow_dispatch:
+
+jobs:  
+  build:  
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Push files to Lokalise
+        uses: lokalise/lokalise-push-action@v4.2.0
+        with:
+          api_token: ${{ secrets.LOKALISE_API_TOKEN }}
+          project_id: 439128966977755bcd8633.61019211
+          file_ext: xlf
+          translations_path: |
+            src/locale
+          base_lang: en_US
+          name_pattern: messages.xlf
+          additional_params: >
+            {
+              "convert_placeholders": true,
+              "detect_icu_plurals": true
+            }
