@@ -20,7 +20,7 @@ jobs:
           translations_path: |
             src/locale
           base_lang: en_US
-          name_pattern: messages.xlf
+          name_pattern: messages.en-US.xlf
           additional_params: >
             {
               "convert_placeholders": true,
