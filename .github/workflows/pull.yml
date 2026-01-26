@@ -1,0 +1,37 @@
+name: Pull from Lokalise
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Pull from Lokalise
+        uses: lokalise/lokalise-pull-action@v4.5.0
+        with:
+          api_token: ${{ secrets.LOKALISE_API_TOKEN }}
+          project_id: 439128966977755bcd8633.61019211
+          translations_path: |
+            src/locale
+          base_lang: en_US
+          file_format: xlf
+          flat_naming: true
+          additional_params: >
+            {
+              "indentation": "2sp",
+              "export_empty_as": "skip",
+              "export_sort": "a_z",
+              "plural_format": "icu",
+              "placeholder_format": "icu",
+              "include_description": true,
+              "language_mapping": [
+                {"original_language_iso": "en_US", "custom_language_iso": "en-US"}
+              ]
+            }
