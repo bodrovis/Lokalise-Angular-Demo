@@ -20,7 +20,7 @@ jobs:
           project_id: 439128966977755bcd8633.61019211
           translations_path: |
             src/locale
-          base_lang: en_US
+          base_lang: en-US
           file_format: xlf
           flat_naming: true
           additional_params: >
