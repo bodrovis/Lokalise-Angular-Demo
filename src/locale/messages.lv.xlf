@@ -23,7 +23,7 @@
       </trans-unit>
       <trans-unit id="942937716535918063" datatype="html">
         <source>{VAR_SELECT, select, 0 {male} 1 {female} other {other answer}}</source>
-        <target>{VAR_SELECT, select, 0 {male} 1 {female} other {cita atbilde}}</target>
+        <target>{VAR_SELECT, select, 0 {vīrietis} 1 {sieviete} other {cita atbilde}}</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/home/home.html</context>
           <context context-type="linenumber">16,19</context>

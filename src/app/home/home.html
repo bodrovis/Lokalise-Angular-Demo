@@ -5,19 +5,11 @@
 </p>
 
 <span i18n>
-  {tasksCount, plural, 
-    zero {no tasks} 
-    one {one task} 
-    other {{{tasksCount}} tasks}
-  }
+  {tasksCount, plural, zero {no tasks} one {one task} other {{{tasksCount}} tasks}}
 </span>
 
 <span i18n>
-  Gender: {genderCode, select,
-    0 {male}
-    1 {female}
-    other {other answer}
-  }
+  Gender: {genderCode, select, 0 {male} 1 {female} other {other answer}}
 </span>
 
 <button (click)="male()">♂</button>
